@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>配信スケジュールメーカー</title>
+<title>配信スケジュール作成ツールVer0.8</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=M+PLUS+Rounded+1c:wght@800&display=swap">
 <style>
@@ -36,7 +36,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;border:1px solid 
 <body>
 <div class="wrap">
 <div>
-<h1>🗓️ 配信スケジュールメーカー</h1>
+<h1>🗓️ 配信スケジュール作成ツールVer0.8</h1>
 <div class="tabs"><button class="tab on" data-t="tab1">スケジュール入力</button><button class="tab" data-t="tab2">背景設定</button></div>
 <div id="tab1"><div class="card"><h3>期間</h3>
 
@@ -53,7 +53,8 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;border:1px solid 
 
 <div class="card"><h3>配信枠（1日3枠まで）</h3>
 <div class="ln"><label>基準の時間<input type="text" id="bt" style="width:110px"></label><span class="mu">「枠を追加」で最初に入る時間</span></div><div id="days"></div>
-<h4>MEMO</h4><textarea id="memo" rows="2" placeholder="突発配信するかも？ など"></textarea>
+<h4>MEMO</h4>
+<div class="ln"><label><input type="checkbox" id="memoon">MEMOを表示する</label></div><textarea id="memo" rows="2" placeholder="突発配信するかも？ など"></textarea>
 <div class="ln"><button id="clr" class="dng">枠を一括削除</button></div></div>
 
 </div>
@@ -93,7 +94,7 @@ var $=function(s){return document.querySelector(s)};
 var F='"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif',FB='"Bebas Neue","M PLUS Rounded 1c",sans-serif';
 var TY={n:{c:'#fff',i:'',l:'枠なし'},w:{c:'#ffffff',i:'',l:'枠 白'},p:{c:'#ff9ec7',i:'',l:'枠 ピンク'},u:{c:'#7fdcff',i:'',l:'枠 水色'},y:{c:'#ffe27a',i:'',l:'枠 黄'},g:{c:'#8be9a8',i:'',l:'枠 緑'},v:{c:'#c7a2ff',i:'',l:'枠 紫'},b:{c:'#ff7eb6',i:'🎂',l:'誕生日',f:1},c:{c:'#5ad1ff',i:'🤝',l:'コラボ',f:1},a:{c:'#ffcf40',i:'🎉',l:'周年',f:1},m:{c:'#3fe0a0',i:'💎',l:'メン限',f:2}};
 var DEF={size:'1920x1080',mode:'next',start:'',main:'#e8707a',text:'#fff3a8',title:'WEEKLY SCHEDULE',effect:'sparkle',dim:15,perImg:false,fxc:'#ffffff',bt:'21:00~',ovm:{},ovPer:false,wk:'en',lay:'grid',bgm:{},pos:{},xs:['1920x1080'],tsz:100,fsz:100,ws:1,cellA:30,front:false,bg:null,logo:null,memo:'突発配信\nする？かも？',
-days:[[{time:'12:00~',title:'朝活雑談',type:'w'},{time:'20:00~',title:'雑談配信',type:'n'}],[{time:'10:00~',title:'お昼のまったり作業',type:'p'},{time:'15:00~',title:'ゲーム配信',type:'u'},{time:'21:00~',title:'マイクラ建築',type:'y'}],[{time:'12:00~',title:'作業配信',type:'u'},{time:'19:00~',title:'歌枠',type:'y'},{time:'22:00~',title:'バイオRE:4',type:'n'}],[{time:'15:00~',title:'お絵描き配信',type:'g'},{time:'20:00~',title:'〇〇ちゃんとコラボ配信',type:'c'}],[{time:'18:00~',title:'【メン限】雑談',type:'m'},{time:'21:00~',title:'【メン限】同時視聴',type:'m'}],[{time:'12:30~',title:'空の軌跡2nd 17日目',type:'g'},{time:'18:00~',title:'夕方の雑談',type:'p'},{time:'23:00~',title:'深夜の雑談',type:'v'}],[{time:'12:00~',title:'誕生日記念配信',type:'b'},{time:'18:00~',title:'3周年記念ライブ',type:'a'},{time:'22:00~',title:'ありがとう雑談',type:'n'}]]};
+days:[[],[],[{time:'22:00~',title:'バイオRE:4',type:'n'}],[{time:'20:00~',title:'コラボ配信',type:'c'}],[{time:'21:00~',title:'【メン限】同時視聴',type:'n'}],[{time:'12:30~',title:'空の軌跡2nd 17日目',type:'n'}],[{time:'12:30~',title:'誕生日記念配信',type:'b'}]]};
 var S,imgs={logo:null},bgi={},ovi={};
 function load(){var o=JSON.parse(JSON.stringify(DEF));try{var j=JSON.parse(localStorage.getItem('vsched1'));if(j)for(var k in j)o[k]=j[k]}catch(e){}return o}
 function save(){try{localStorage.setItem('vsched1',JSON.stringify(S))}catch(e){msg('自動保存できませんでした（画像が大きすぎる可能性があります）')}}
@@ -149,11 +150,11 @@ function hEnt(c,e,h,px,y,iw,sp,T){var f=pos(S.size).f/100,ts=Math.min(h*.4,iw*.2
  L=L.slice(0,2);var t0=y+h*.47-(L.length-1)*s*.55;
  L.forEach(function(ln,i){sf(c,ln,tx,t0+i*s*1.1,s)})}
 
-function pos(z){return Object.assign({s:100,p:60,v:20,t:100,o:30,ox:100,oy:100,on:true,f:z==='1080x1080'?85:100},S.pos[z])}
-function ovDraw(c,W,H){var im=S.ovPer?(ovi[S.size]||ovi['*']):ovi['*'];if(pos(S.size).on===false)return;if(!im)return;var q=pos(S.size),h=H*q.o/100,w=h*im.width/im.height;if(w>W){w=W;h=w*im.height/im.width}c.drawImage(im,(W-w)*q.ox/100,(H-h)*q.oy/100,w,h)}
+function pos(z){return Object.assign({s:100,p:60,v:20,t:100,o:30,ox2:88,oy2:85,on:true,f:z==='1080x1080'?85:100},S.pos[z])}
+function ovDraw(c,W,H){var im=S.ovPer?(ovi[S.size]||ovi['*']):ovi['*'];if(pos(S.size).on===false)return;if(!im)return;var q=pos(S.size),h=H*q.o/100,w=h*im.width/im.height;if(w>W){w=W;h=w*im.height/im.width}c.drawImage(im,-w*.5+W*q.ox2/100,-h*.5+H*q.oy2/100,w,h)}
 function bgKey(){return S.perImg?S.size:'*'}
-function syncDes(){var q=pos(S.size),own=!!S.bgm[S.size],sh=!!S.bgm['*'];$('#size').value=S.size;$('#ovon').checked=q.on!==false;$('#ovs').value=q.o;$('#ovh').value=q.ox;$('#ovv').value=q.oy;$('#tsz').value=q.t;$('#fsz').value=q.f;$('#bgs').value=q.s;$('#bgp').value=q.p;$('#bgv').value=q.v;$('#curs').textContent='編集中のサイズ: '+S.size.replace('x','×');
- $('#bgst').textContent=(S.perImg?(own?'このサイズ専用の画像を使用中':(sh?'このサイズは共通画像を使用中（選ぶと専用になります）':'画像なし')):(sh?'全サイズ共通の画像':'画像なし'))+'\n大きさ・位置はサイズごとに保存';var oo=!!S.ovm[S.size],os=!!S.ovm['*'];$('#ovper').checked=!!S.ovPer;$('#ovst').textContent=(S.ovPer?(oo?'このサイズ専用の画像を使用中':(os?'このサイズは共通画像を使用中（選ぶと専用になります）':'画像なし')):(os?'全サイズ共通の画像':'画像なし'))+'\n大きさ・位置はサイズごとに保存。枠や文字の上（最前面）に表示されます'}
+function syncDes(){var q=pos(S.size),own=!!S.bgm[S.size],sh=!!S.bgm['*'];$('#size').value=S.size;$('#ovon').checked=q.on!==false;$('#ovs').value=q.o;$('#ovh').value=q.ox2;$('#ovv').value=q.oy2;$('#tsz').value=q.t;$('#fsz').value=q.f;$('#bgs').value=q.s;$('#bgp').value=q.p;$('#bgv').value=q.v;$('#curs').textContent='編集中のサイズ: '+S.size.replace('x','×');
+ $('#bgst').textContent=(S.perImg?(own?'このサイズ専用の画像を使用中':(sh?'このサイズは共通画像を使用中（選ぶと専用になります）':'画像なし')):(sh?'全サイズ共通の画像':'画像なし'))+'\n大きさ・位置はサイズごとに保存';var oo=!!S.ovm[S.size],os=!!S.ovm['*'];$('#ovper').checked=!!S.ovPer;$('#ovst').textContent=(S.ovPer?(oo?'このサイズ専用の画像を使用中':(os?'このサイズは共通画像を使用中（選ぶと専用になります）':'画像なし')):(os?'全サイズ共通の画像':'画像なし'))+'\n大きさ・位置はサイズごとに保存。\n枠や文字の上（最前面）に表示されます'}
 function bgDraw(c,W,H){var im=S.perImg?(bgi[S.size]||bgi['*']):bgi['*'];if(!im)return;var ir=im.width/im.height,cr=W/H,dw,dh;if(ir>cr){dh=H;dw=H*ir}else{dw=W;dh=W/ir}var q=pos(S.size);dw*=q.s/100;dh*=q.s/100;c.drawImage(im,-(dw-W)*q.p/100,-(dh-H)*q.v/100,dw,dh)}
 function draw(){
  var wh=S.size.split('x').map(Number),W=wh[0],H=wh[1],cv=$('#cv');cv.width=W;cv.height=H;var c=cv.getContext('2d');
@@ -172,8 +173,8 @@ function draw(){
  else{var s1=hh*.46*pos(S.size).t/100;c.font=s1+'px '+FB;while(c.measureText(tt).width>avail&&s1>10){s1*=.95;c.font=s1+'px '+FB}sf(c,tt,pad,pad+hh*.25,s1,'#fff');
   var s2=hh*.36;c.font='800 '+s2+'px '+F;while(c.measureText(rg).width>avail&&s2>10){s2*=.95;c.font='800 '+s2+'px '+F}sf(c,rg,pad,pad+hh*.7,s2,'#fff')}
  c.restore()}
- function zig(pass){var rh=(H-top-pad-gap*7)/8,rw=(W-2*pad)*.8,sh=S.lay==='col'?0:(W-2*pad)*.07,lw=rw*.2;
-  for(var k=0;k<8;k++){var rwk=k===7?W-2*pad:rw,x=pad+(k%2&&k<7?sh:0),y=top+k*(rh+gap),arr=k<7?S.days[k]:null,d=new Date(ws);d.setDate(d.getDate()+k);
+ function zig(pass){var nn=S.memoOn===false?7:8,rh=(H-top-pad-gap*(nn-1))/nn,rw=(W-2*pad)*.8,sh=S.lay==='col'?0:(W-2*pad)*.07,lw=rw*.2;
+  for(var k=0;k<nn;k++){var rwk=k===7?W-2*pad:rw,x=pad+(k%2&&k<7?sh:0),y=top+k*(rh+gap),arr=k<7?S.days[k]:null,d=new Date(ws);d.setDate(d.getDate()+k);
    var sp=arr&&arr.some(function(e){return TY[e.type]&&TY[e.type].f===1&&e.type!=='c'&&(e.title||e.time)});
    if(pass===0){c.save();if(sp){c.shadowColor='#ffd84d';c.shadowBlur=rh*.15}c.fillStyle=rgba(DK,S.cellA/100);c.strokeStyle=sp?'#ffd84d':'rgba(255,255,255,.92)';c.lineWidth=Math.max(4,pad*.22);c.beginPath();c.roundRect(x,y,rwk,rh,pad*.8);c.fill();c.stroke();c.restore();continue}
    c.textBaseline='middle';drawLab(c,k<7?dparts(d,true):[{t:'MEMO',f:FB,k:1,c:'#fff'}],x+lw/2,y+rh/2,rh*.4,lw*.92,'c');
@@ -182,7 +183,7 @@ function draw(){
    if(k<7){arr.filter(function(e){return e.time||e.title}).slice(0,3).forEach(function(e,i,a){var ew=aw/a.length;entry(c,e,ax+i*ew,y+rh*.06,ew-(i<a.length-1?pad*.3:0),rh*.88,1)})}
    else{var m=S.memo||'',s=rh*.62,Lm;for(;;){c.font='800 '+s+'px '+F;Lm=wrap(c,m,aw);if(Lm.length*s*1.2<=rh*.92||s<10)break;s*=.97}c.textBaseline='top';Lm.forEach(function(ln,i){sf(c,ln,ax,y+(rh-Lm.length*s*1.2)/2+s*.1+i*s*1.2,s)})}}}
  if(!S.front)head();
- for(var pass=0;pass<2;pass++){if(pass===1&&S.front){bgDraw(c,W,H);head()}if(S.lay!=='grid'){zig(pass);continue}for(var k=0;k<8;k++){var x=pad+(k%cols)*(cw+gap),y=top+Math.floor(k/cols)*(ch+gap),arr=k<7?S.days[k]:null,d=new Date(ws);d.setDate(d.getDate()+k);
+ for(var pass=0;pass<2;pass++){if(pass===1&&S.front){bgDraw(c,W,H);head()}if(S.lay!=='grid'){zig(pass);continue}for(var k=0;k<(S.memoOn===false?7:8);k++){var x=pad+(k%cols)*(cw+gap),y=top+Math.floor(k/cols)*(ch+gap),arr=k<7?S.days[k]:null,d=new Date(ws);d.setDate(d.getDate()+k);
   var sp=arr&&arr.some(function(e){return TY[e.type]&&TY[e.type].f===1&&e.type!=='c'&&(e.title||e.time)});
   if(pass===0){c.save();if(sp){c.shadowColor='#ffd84d';c.shadowBlur=ch*.06}
   c.fillStyle=rgba(DK,S.cellA/100);c.strokeStyle=sp?'#ffd84d':'rgba(255,255,255,.92)';c.lineWidth=Math.max(4,pad*.22);c.beginPath();c.roundRect(x,y,cw,ch,pad*.8);c.fill();c.stroke();c.restore();continue}
@@ -198,8 +199,7 @@ function draw(){
 }
 var dl=null,fcs=null,fcsT=null;
 function msg(t){var s=$('#st');if(s)s.textContent=t}
-function fbDl(){return{save:function(o){var u=URL.createObjectURL(o.data),a=document.createElement('a');a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},2000);return Promise.resolve()}}}
-function initDl(){try{claude.use('downloads').then(function(d){dl=d;if(!d)$('#exp').style.display='none'}).catch(function(){dl=fbDl()})}catch(e){dl=fbDl()}}
+function initDl(){try{claude.use('downloads').then(function(d){dl=d;if(!d)$('#exp').style.display='none'}).catch(function(){$('#exp').style.display='none'})}catch(e){$('#exp').style.display='none'}}
 async function exportAll(){var sel=[].slice.call(document.querySelectorAll('.xs:checked')).map(function(x){return x.value});
  if(!sel.length){msg('サイズを1つ以上選んでください');return}
  if(!dl){msg('この画面では保存機能が使えません。下のボタンで画像を表示して保存してください');return}
@@ -231,6 +231,7 @@ function bind(){
  $('#dwrap').style.display=S.mode==='other'?'':'none';
  $('#start').value=S.start;$('#start').onchange=function(e){S.start=e.target.value;chg(true)};
  $('#title').value=S.title;$('#title').oninput=function(e){S.title=e.target.value;chg()};
+ $('#memoon').checked=S.memoOn!==false;$('#memoon').onchange=function(e){S.memoOn=e.target.checked;chg()};
  $('#memo').value=S.memo;$('#memo').oninput=function(e){S.memo=e.target.value;chg()};
  ['main','text','effect','fxc'].forEach(function(k){$('#'+k).value=S[k];$('#'+k).oninput=function(e){S[k]=e.target.value;chg()}});
  $('#lay').value=S.lay;$('#lay').onchange=function(e){S.lay=e.target.value;chg()};$('#ws').value=S.ws;$('#ws').onchange=function(e){S.ws=+e.target.value;chg(true)};
@@ -245,7 +246,7 @@ function bind(){
  $('#oc').onclick=function(){$('#ov').style.display='none'};
  document.querySelectorAll('.xs').forEach(function(x){x.checked=S.xs.indexOf(x.value)>=0;x.onchange=function(){S.xs=[].slice.call(document.querySelectorAll('.xs:checked')).map(function(y){return y.value});save()}});
  $('#exp').onclick=exportAll;initDl();
- var PK={ovs:'o',ovh:'ox',ovv:'oy',tsz:'t',fsz:'f',bgs:'s',bgp:'p',bgv:'v'};Object.keys(PK).forEach(function(id){$('#'+id).oninput=function(e){var q=S.pos[S.size]=Object.assign({},pos(S.size));q[PK[id]]=+e.target.value;chg()}});
+ var PK={ovs:'o',ovh:'ox2',ovv:'oy2',tsz:'t',fsz:'f',bgs:'s',bgp:'p',bgv:'v'};Object.keys(PK).forEach(function(id){$('#'+id).oninput=function(e){var q=S.pos[S.size]=Object.assign({},pos(S.size));q[PK[id]]=+e.target.value;chg()}});
  $('#bt').value=S.bt;$('#bt').oninput=function(e){S.bt=e.target.value;save()};
  $('#wk').value=S.wk;$('#wk').onchange=function(e){S.wk=e.target.value;chg(true)};
  $('#perimg').checked=!!S.perImg;$('#perimg').onchange=function(e){S.perImg=e.target.checked;chg();syncDes()};
