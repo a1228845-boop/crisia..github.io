@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>配信スケジュール作成ツールVer1.1</title>
+<title>配信スケジュール作成ツールVer1.05</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=M+PLUS+Rounded+1c:wght@800&display=swap">
 <style>
@@ -37,7 +37,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;border:1px solid 
 <body>
 <div class="wrap">
 <div>
-<h1>🗓️ 配信スケジュール作成ツールVer1.0</h1>
+<h1>🗓️ 配信スケジュール作成ツールVer1.05</h1>
 <div class="tabs"><button class="tab on" data-t="tab1">スケジュール入力</button><button class="tab" data-t="tab2">背景設定</button></div>
 <div id="tab1"><div class="card"><h3>期間</h3>
 
@@ -66,7 +66,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;border:1px solid 
 <div class="ln"><label>メイン色<input type="color" id="main"></label><label>文字色<input type="color" id="text"></label></div>
 <div class="ln"><label>タイトルの大きさ（サイズごと）<input type="range" id="tsz" min="60" max="160"></label><label>配信文字の大きさ（サイズごと）<input type="range" id="fsz" min="60" max="140"></label></div>
 <div class="ln"><label>柄・エフェクトの色<input type="color" id="fxc"></label><label>枠の柄<select id="effect"><option value="none">なし</option><option value="stripe">ストライプ</option><option value="glow">光（左上からのライト）</option><option value="dots">ドット</option><option value="grid">方眼</option><option value="wave">波</option><option value="diamond">ひし形</option><option value="rays">光の筋</option><option value="check">市松（チェック）</option><option value="border">ボーダー</option><option value="starpat">星柄</option><option value="heartpat">ハート柄</option></select></label></div>
-<div class="ln"><label>エフェクト2<select id="fx2"><option value="none">なし</option><option value="sakura">桜</option><option value="momiji">もみじ</option><option value="snow">雪</option><option value="sparkle">きらきら</option><option value="bokeh">バブル（丸い光）</option><option value="star">★ 星</option><option value="heart">ハート</option><option value="confetti">紙吹雪</option><option value="bubble">シャボン玉</option><option value="feather">羽根</option><option value="note">音符</option></select></label></div>
+<div class="ln"><label>エフェクト<select id="fx2"><option value="none">なし</option><option value="sakura">桜</option><option value="momiji">もみじ</option><option value="snow">雪</option><option value="sparkle">きらきら</option><option value="bokeh">バブル（丸い光）</option><option value="star">★ 星</option><option value="heart">ハート</option><option value="confetti">紙吹雪</option><option value="bubble">シャボン玉</option><option value="feather">羽根</option><option value="note">音符</option></select></label></div>
 <div class="ln"><label><input type="checkbox" id="fx2t"><span>エフェクト2を前面に</span></label></div>
 <hr class="sp"><h4>背景（静止画）</h4>
 <div class="ln"><label><input type="checkbox" id="perimg">画像をサイズごとに別にする</label></div>
